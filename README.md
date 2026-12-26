@@ -9,4 +9,4 @@ A static site with no build step.
 4. Settings > Pages > Source: "Deploy from a branch", branch `main`, folder `/ (root)`, Save.
 
 ## Before sharing
-In `index.html`, replace the four sample projects and `hello@example.com`, and check the bio text.
+In `index.html`, add real project details, replace `hello@example.com`, and check the bio text.

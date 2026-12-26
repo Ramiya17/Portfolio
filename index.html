@@ -82,17 +82,15 @@ body.go h1 .l{transform:none}h1 .w+.w{color:#c6ff3d}
 .card{position:sticky;top:90px;min-height:72vh;margin-bottom:8vh;border:1px solid var(--line);border-radius:24px;background:var(--bg);display:grid;grid-template-columns:1fr 1.3fr;overflow:hidden;transform-origin:top center}
 .card .t{padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}.card h3{font-size:clamp(30px,4.5vw,68px)}
 .tags{color:var(--mut)}.art{position:relative;overflow:hidden;min-height:280px}
-.art span{position:absolute;inset:-20%;background:conic-gradient(from var(--a),var(--c1),var(--c2),#07070a,var(--c1));filter:blur(40px);animation:spin 14s linear infinite}
-.art b{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(90px,16vw,240px) Syne,sans-serif;color:#fff;mix-blend-mode:overlay;transition:transform .2s}
-@keyframes spin{to{transform:rotate(360deg)}}
+.art b{position:absolute;inset:-5%;transition:transform .25s}.art img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:760px){.card{grid-template-columns:1fr}.card .t{padding:26px}}
 </style>
 <section id="work">
-<p class="lbl">Selected work · sample projects, swap in your own</p>
-<article class="card" data-hover><div class="t"><p>01</p><h3>Project One</h3><p class="tags">Design · Development · Motion</p></div><div class="art" data-cur="View" style="--a:0deg;--c1:#6a3cff;--c2:#ff4d8d"><span></span><b>01</b></div></article>
-<article class="card" data-hover><div class="t"><p>02</p><h3>Project Two</h3><p class="tags">Branding · Web design</p></div><div class="art" data-cur="View" style="--a:90deg;--c1:#00c2a8;--c2:#c6ff3d"><span></span><b>02</b></div></article>
-<article class="card" data-hover><div class="t"><p>03</p><h3>Project Three</h3><p class="tags">3D · Interaction</p></div><div class="art" data-cur="View" style="--a:180deg;--c1:#ff7a1a;--c2:#ffd23d"><span></span><b>03</b></div></article>
-<article class="card" data-hover><div class="t"><p>04</p><h3>Project Four</h3><p class="tags">Development · Motion</p></div><div class="art" data-cur="View" style="--a:270deg;--c1:#1e7bff;--c2:#7df9ff"><span></span><b>04</b></div></article>
+<p class="lbl">Selected work</p>
+<article class="card" data-hover><div class="t"><p>01</p><h3>Graphic Design</h3><p class="tags">Posters · Branding · Visuals</p></div><div class="art" data-cur="View" style="--a:0deg;--c1:#6a3cff;--c2:#ff4d8d"><b><img src="project1.jpg" alt="Graphic Design"></b></div></article>
+<article class="card" data-hover><div class="t"><p>02</p><h3>Web Development</h3><p class="tags">Websites · Code · Motion</p></div><div class="art" data-cur="View" style="--a:90deg;--c1:#00c2a8;--c2:#c6ff3d"><b><img src="project2.jpg" alt="Web Development"></b></div></article>
+<article class="card" data-hover><div class="t"><p>03</p><h3>3D Game Making</h3><p class="tags">3D · Game design · Interaction</p></div><div class="art" data-cur="View" style="--a:180deg;--c1:#ff7a1a;--c2:#ffd23d"><b><img src="project3.jpg" alt="3D Game Making"></b></div></article>
+<article class="card" data-hover><div class="t"><p>04</p><h3>Film &amp; Motion Capture</h3><p class="tags">Film · Motion capture · Animation</p></div><div class="art" data-cur="View" style="--a:270deg;--c1:#1e7bff;--c2:#7df9ff"><b><img src="project4.jpg" alt="Film &amp; Motion Capture"></b></div></article>
 </section>
 
 <style>
@@ -195,7 +193,7 @@ addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;spark(mx,my,40,6)})
 const ring=$('#ring');
 $$('a,button,.card,[data-cur]').forEach(e=>{e.addEventListener('pointerenter',()=>{ring.classList.add('big');if(e.dataset.cur){ring.classList.add('lab');ring.textContent=e.dataset.cur}});e.addEventListener('pointerleave',()=>{ring.classList.remove('big','lab');ring.textContent=''})});
 $$('.btn,header button').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`};b.onpointerleave=()=>b.style.transform=''});
-$$('.card').forEach(c=>{const a=c.querySelector('.art'),b=a.querySelector('b');a.onpointermove=e=>{const r=a.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*60}px,${((e.clientY-r.top)/r.height-.5)*60}px) scale(1.1)`};a.onpointerleave=()=>b.style.transform=''});
+$$('.card').forEach(c=>{const a=c.querySelector('.art'),b=a.querySelector('b');a.onpointermove=e=>{const r=a.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*-24}px,${((e.clientY-r.top)/r.height-.5)*-24}px) scale(1.06)`};a.onpointerleave=()=>b.style.transform=''});
 function tick(t){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;$('#dot').style.transform=`translate(${mx}px,${my}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;
 // video follows the mouse in 3D
 const tx=calm?0:mx/innerWidth-.5,ty=calm?0:my/innerHeight-.5;vx+=(tx-vx)*.06;vy+=(ty-vy)*.06;
