@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramiru Silva — Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwNzA3MGEiLz48ZyBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIHN0cm9rZT0iI2YyZWZlOCIgZD0iTTkuNSA0OVYxNS41SDE5YTguNSA4LjUgMCAwIDEgMCAxN0g5LjVNMTkgMzIuNSAyOC41IDQ5Ii8+PHBhdGggc3Ryb2tlPSIjYzZmZjNkIiBkPSJNNTUgMTkuNTAwQzUyIDE0IDM2IDEzLjUwMCAzNiAyMy41MDBTNTUuNTAwIDMyIDU1LjUwMCA0MiAzOSA1MSAzNSA0NSIvPjwvZz48L3N2Zz4K">
+<meta name="claude:search" content="Animated personal portfolio for Ramiru Silva with a loading counter, a full screen intro video that tilts with the pointer, a particle cursor trail, stacked project cards, a slide-out menu and scroll reveals. Dark, bold, motion-heavy one page site.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070a;--fg:#f2efe8;--mut:#8d8a93;--ac:#c6ff3d;--line:#ffffff1f}
+:root.light{--bg:#f2efe8;--fg:#0c0c10;--mut:#5c5963;--ac:#4a2cff;--line:#0000001f}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
+h1,h2,h3,.d{font-family:Syne,system-ui,sans-serif;line-height:1}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+section{padding:120px 6vw;position:relative}.lbl{color:var(--mut);text-transform:uppercase;letter-spacing:.2em;font-size:12px;margin-bottom:32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.lbl{transition:letter-spacing .8s}
+</style>
+</head>
+<body>
+<style>
+#load{position:fixed;inset:0;z-index:50;background:#07070a;color:#f2efe8;display:flex;align-items:flex-end;justify-content:space-between;padding:6vw;transition:transform 1s cubic-bezier(.8,0,.15,1)}
+#load b{font:800 clamp(72px,18vw,240px)/.9 Syne,sans-serif}#load i{position:absolute;left:0;bottom:0;height:4px;background:#c6ff3d;width:0}
+#load.done{transform:translateY(-101%)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;mix-blend-mode:difference;color:#fff}
+header nav{display:flex;gap:24px}
+#menu{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:40;background:var(--ac);color:var(--bg);padding:90px 40px;transform:translateX(102%);visibility:hidden;transition:transform .7s cubic-bezier(.8,0,.15,1),visibility .7s}
+#menu.open{transform:none;visibility:visible}#menu a{display:block;font:800 56px/1.25 Syne,sans-serif;transition:transform .3s}#menu a:hover{transform:translateX(18px)}
+#close{position:absolute;top:24px;right:32px}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--ac);z-index:45;width:0}
+#dot,#ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:60;mix-blend-mode:difference;display:none}
+#dot{width:8px;height:8px;margin:-4px;background:#fff}#ring{width:40px;height:40px;margin:-20px;border:1px solid #fff;transition:width .25s,height .25s,margin .25s}
+#ring.big{width:80px;height:80px;margin:-40px}@media (hover:hover){#dot,#ring{display:block}}
+</style>
+<style>
+@media (hover:hover){*{cursor:none!important}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+#ring{display:none;place-items:center;font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#000}
+@media (hover:hover){#ring{display:grid}}
+#ring.lab{width:92px;height:92px;margin:-46px;background:#fff}
+.wipe{clip-path:inset(100% 0 0 0 round 24px);transition:clip-path 1.1s cubic-bezier(.8,0,.15,1)}.wipe.in{clip-path:inset(0 round 24px)}
+.card .t>*{transform:translateY(40px);opacity:0;transition:transform .8s .35s,opacity .8s .35s}.card.in .t>*{transform:none;opacity:1}
+</style>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="load"><span>Loading</span><b id="num">0</b><i id="lbar"></i></div>
+<div id="bar"></div><div id="dot"></div><div id="ring"></div>
+<header><a href="#top" class="d">RAMIRU SILVA</a><nav><button id="theme">Light</button><button id="open" aria-controls="menu">Menu +</button></nav></header>
+<aside id="menu"><button id="close">Close ×</button><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></aside>
+
+<style>
+#top{height:260svh;padding:0}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;color:#f2efe8;background:#07070a;perspective:1100px}
+.frame{position:absolute;inset:0;overflow:hidden;will-change:transform,clip-path}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#stage{position:absolute;inset:0;will-change:transform}#px{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:linear-gradient(#0000 45%,#07070acc),radial-gradient(circle at var(--sx,50%) var(--sy,40%),#c6ff3d26,#0000 30%)}
+.copy{position:absolute;left:6vw;right:6vw;bottom:40px;pointer-events:none}
+h1{font-size:clamp(56px,11vw,180px);font-weight:800;text-transform:uppercase;letter-spacing:-.03em}
+h1 .w{display:block;overflow:hidden;white-space:nowrap;will-change:transform}h1 .l{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.1,1)}
+body.go h1 .l{transform:none}h1 .w+.w{color:#c6ff3d}
+.sub{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:18px}.sub p{max-width:440px}
+.say{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:6vw;font:800 clamp(40px,8vw,130px)/1.05 Syne,sans-serif;text-transform:uppercase;opacity:0;pointer-events:none;text-shadow:0 4px 40px #000}
+</style>
+<section id="top">
+<div class="pin">
+<div class="frame" id="frame"><div id="stage"><video id="vid" src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline></video><canvas id="px" aria-hidden="true"></canvas></div><div class="shade"></div></div>
+<div class="say" id="say">Design that<br>moves</div>
+<div class="copy" id="copy"><h1 aria-label="Ramiru Silva"><span class="w">Ramiru</span><span class="w">Silva</span></h1>
+<div class="sub"><p>Web designer and creative developer. I build websites that move, feel fast and work on every screen.</p></div></div>
+</div>
+</section>
+
+<style>
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;white-space:nowrap}
+.mq div{display:inline-block;font:700 clamp(28px,5vw,64px) Syne,sans-serif;text-transform:uppercase}
+
+</style>
+<div class="mq" aria-hidden="true"><div id="mq">Design ✦ Development ✦ Motion ✦ 3D ✦ </div></div>
+
+<style>
+.card{position:sticky;top:90px;min-height:72vh;margin-bottom:8vh;border:1px solid var(--line);border-radius:24px;background:var(--bg);display:grid;grid-template-columns:1fr 1.3fr;overflow:hidden;transform-origin:top center}
+.card .t{padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}.card h3{font-size:clamp(30px,4.5vw,68px)}
+.tags{color:var(--mut)}.art{position:relative;overflow:hidden;min-height:280px}
+.art span{position:absolute;inset:-20%;background:conic-gradient(from var(--a),var(--c1),var(--c2),#07070a,var(--c1));filter:blur(40px);animation:spin 14s linear infinite}
+.art b{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(90px,16vw,240px) Syne,sans-serif;color:#fff;mix-blend-mode:overlay;transition:transform .2s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.card{grid-template-columns:1fr}.card .t{padding:26px}}
+</style>
+<section id="work">
+<p class="lbl">Selected work · sample projects, swap in your own</p>
+<article class="card" data-hover><div class="t"><p>01</p><h3>Project One</h3><p class="tags">Design · Development · Motion</p></div><div class="art" data-cur="View" style="--a:0deg;--c1:#6a3cff;--c2:#ff4d8d"><span></span><b>01</b></div></article>
+<article class="card" data-hover><div class="t"><p>02</p><h3>Project Two</h3><p class="tags">Branding · Web design</p></div><div class="art" data-cur="View" style="--a:90deg;--c1:#00c2a8;--c2:#c6ff3d"><span></span><b>02</b></div></article>
+<article class="card" data-hover><div class="t"><p>03</p><h3>Project Three</h3><p class="tags">3D · Interaction</p></div><div class="art" data-cur="View" style="--a:180deg;--c1:#ff7a1a;--c2:#ffd23d"><span></span><b>03</b></div></article>
+<article class="card" data-hover><div class="t"><p>04</p><h3>Project Four</h3><p class="tags">Development · Motion</p></div><div class="art" data-cur="View" style="--a:270deg;--c1:#1e7bff;--c2:#7df9ff"><span></span><b>04</b></div></article>
+</section>
+
+<style>
+.big{font:700 clamp(28px,4.6vw,70px)/1.15 Syne,sans-serif;max-width:1200px}.big span{opacity:.12;transition:opacity .3s}.big span.on{opacity:1}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;margin-top:80px}.cols h2{font-size:24px;margin-bottom:14px}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+</style>
+<section id="about">
+<p class="lbl">About me</p>
+<p class="big" id="words">I turn ideas into websites people remember, with sharp design, clean code and motion that has a reason to be there.</p>
+<div class="cols"><div class="rv"><h2>What I do</h2><p>Landing pages, portfolios and product sites, from first sketch to launch.</p></div><div class="rv"><h2>Who I work with</h2><p>Startups, creators and small brands who want to stand out.</p></div></div>
+</section>
+
+<style>
+#contact{text-align:center;min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:40px}
+#contact h2{font-size:clamp(46px,11vw,170px);text-transform:uppercase}
+.btn{display:inline-block;border:1px solid var(--fg);border-radius:99px;padding:22px 44px;transition:background .3s,color .3s,transform .2s}.btn:hover{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+footer{display:flex;justify-content:space-between;padding:30px 6vw;border-top:1px solid var(--line);color:var(--mut)}
+</style>
+<section id="contact">
+<h2 class="rv">Let's build<br>something</h2>
+<button class="btn" id="mail" data-hover>hello@example.com · copy</button>
+<p class="lbl">Placeholder email, replace with yours</p>
+</section>
+<footer><span>© 2026 Ramiru Silva</span><a href="#top">Back to top ↑</a></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// loader
+let n=0;const t0=performance.now();
+(function load(t){n=calm?100:Math.min(100,Math.round((t-t0)/18));n=Math.max(0,n);$('#num').textContent=n;$('#lbar').style.width=n+'%';
+if(n<100)requestAnimationFrame(load);else setTimeout(()=>{$('#load').classList.add('done');setTimeout(()=>document.body.classList.add('go'),350)},250)})(t0);
+// letters
+$$('h1 .w').forEach((w,j)=>w.innerHTML=[...w.textContent].map((c,i)=>`<span class="l" style="transition-delay:${(j*6+i)*45}ms">${c}</span>`).join(''));
+$('#mq').textContent=$('#mq').textContent.repeat(8);
+$('#words').innerHTML=$('#words').textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+// menu, theme, copy
+const menu=$('#menu');$('#open').onclick=()=>menu.classList.add('open');$('#close').onclick=()=>menu.classList.remove('open');
+$$('#menu a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));addEventListener('keydown',e=>e.key==='Escape'&&menu.classList.remove('open'));
+$('#theme').onclick=e=>{e.target.textContent=document.documentElement.classList.toggle('light')?'Dark':'Light'};
+$('#mail').onclick=e=>{const b=e.currentTarget;navigator.clipboard?.writeText('hello@example.com').then(()=>b.textContent='Copied ✓').catch(()=>b.textContent='hello@example.com')};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2});$$('.rv').forEach(e=>io.observe(e));
+// video
+const vid=$('#vid'),frame=$('#frame');
+vid.play().catch(()=>{});
+// card reveals
+$$('.card').forEach(c=>{c.classList.add('wipe')});
+const clamp=v=>Math.max(0,Math.min(1,v));
+function scroll(){const h=document.documentElement.scrollHeight-innerHeight;$('#bar').style.width=(scrollY/h*100)+'%';
+// cards clip to nothing while hidden, so reveal by position
+$$('.card').forEach(c=>{if(c.getBoundingClientRect().top<innerHeight*.85)c.classList.add('in')});
+const r=$('#words').getBoundingClientRect(),p=(innerHeight*.85-r.top)/(r.height+innerHeight*.3),w=$$('#words span');w.forEach((e,i)=>e.classList.toggle('on',i<p*w.length));
+const c=$$('.card');c.forEach((e,i)=>{const nx=c[i+1];if(!nx)return;const d=clamp(1-(nx.getBoundingClientRect().top-90)/innerHeight);e.style.transform=`scale(${1-d*.07}) rotate(${(i%2?1:-1)*d*2}deg)`;e.style.filter=`brightness(${1-d*.45})`});
+// hero transition
+const k=calm?0:clamp(scrollY/($('#top').offsetHeight-innerHeight)),m=clamp(k/.6),q=clamp((k-.4)/.4);
+frame.style.clipPath=`inset(${m*14}% ${m*(innerWidth<700?7:18)}% round ${m*32}px)`;
+const n=$$('h1 .w');n[0].style.transform=`translateX(${-m*60}vw)`;n[1].style.transform=`translateX(${m*60}vw)`;$('#copy').style.opacity=1-clamp(k/.45);$('#say').style.opacity=q;$('#say').style.transform=`scale(${1.3-q*.3})`;$('#say').style.letterSpacing=`${(1-q)*.12}em`}
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);scroll();
+// pixel video
+const pc=$('#px'),gl=pc.getContext('webgl',{antialias:false}),N=24,trail=new Float32Array(N*4);let ti=0,ox=null,oy=0,draw=()=>{};
+if(gl){const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o},pr=gl.createProgram();
+gl.attachShader(pr,sh(35633,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+gl.attachShader(pr,sh(35632,`precision highp float;uniform sampler2D V;uniform vec2 R,S;uniform float C,T,G;uniform vec4 M[${N}];
+float h(float n){return fract(sin(n*91.7)*4375.5);}
+void main(){vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);
+float row=floor(f.y/(C*2.));float g=step(.994-G*.25,h(row+floor(T*9.)));f.x+=g*(h(row)-.5)*C*(5.+G*30.);
+vec2 push=vec2(0.);float heat=0.;
+for(int i=0;i<${N};i++){vec4 m=M[i];if(m.z<.01)continue;vec2 d=(floor(f/C)+.5)*C-m.xy;float l=length(d);float k=m.z*smoothstep(m.w,0.,l);push+=d/(l+1.)*k*m.w*.3;heat+=k*.7;}
+heat=min(heat,1.);vec2 cl=floor(f/C);push*=.5+fract(sin(dot(cl,vec2(12.9,78.2)))*43758.5);vec2 q=f-push;
+vec2 id=floor(q/C),u=fract(q/C)-.5;vec2 c=(id+.5)*C;
+float sc=max(R.x/S.x,R.y/S.y);vec2 uv=(c-(R-S*sc)*vec2(.5,.25))/(S*sc);
+float ab=heat*.012+g*.006;
+vec3 col=vec3(texture2D(V,uv+vec2(ab,0.)).r,texture2D(V,uv).g,texture2D(V,uv-vec2(ab,0.)).b);
+float lum=dot(col,vec3(.3,.6,.1));
+float r=length(u*vec2(1.15,.95));float bead=smoothstep(.62,.38,r);
+float light=1.+.55*clamp(-(u.x+u.y)*1.4,-.6,1.)*(.35+heat);
+col*=mix(.25,1.18,bead)*light;
+col+=heat*(.12+lum)*(.2+.2*cos(6.28*(vec3(.6,0.,.3)+lum+h(id.x*7.+id.y)+T*.2)))*bead;
+vec2 gr=abs(fract(f/(C*9.))-.5);float line=step(.492,max(gr.x,gr.y));col+=line*.09*(1.-smoothstep(.04,.2,lum));
+gl_FragColor=vec4(col,1.);}`));
+gl.linkProgram(pr);
+if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,5126,false,0,0);
+gl.bindTexture(3553,gl.createTexture());[[10242,33071],[10243,33071],[10241,9729],[10240,9729]].forEach(([a,b])=>gl.texParameteri(3553,a,b));
+const U=n=>gl.getUniformLocation(pr,n),uR=U('R'),uS=U('S'),uC=U('C'),uT=U('T'),uG=U('G'),uM=U('M[0]');
+draw=t=>{if(vid.readyState<2||scrollY>$('#top').offsetHeight)return;
+const d=Math.min(devicePixelRatio,1.5),w=Math.round(pc.clientWidth*d),H=Math.round(pc.clientHeight*d);if(pc.width!==w||pc.height!==H){pc.width=w;pc.height=H;gl.viewport(0,0,w,H)}
+for(let i=0;i<N;i++)trail[i*4+2]*=.945;
+const r=pc.getBoundingClientRect();if(!calm&&(ox===null||Math.hypot(mx-ox,my-oy)>14)){if(ox!==null){const v=Math.hypot(mx-ox,my-oy);trail.set([(mx-r.left)/r.width*w,(my-r.top)/r.height*H,Math.min(1,.35+v/60),(innerWidth<700?70:130)*d],ti*4);ti=(ti+1)%N}ox=mx;oy=my}
+try{gl.texImage2D(3553,0,6407,6407,5121,vid)}catch(e){pc.remove();draw=()=>{};return}
+gl.uniform2f(uR,w,H);gl.uniform2f(uS,vid.videoWidth,vid.videoHeight);gl.uniform1f(uC,(innerWidth<700?5:7)*d);gl.uniform1f(uT,calm?0:t/1000);gl.uniform1f(uG,calm?0:Math.min(1,Math.abs(skew)/14));gl.uniform4fv(uM,trail);gl.drawArrays(4,0,3)}}
+else pc.remove()}else pc.remove();
+// cursor, magnetic, parallax
+let mx=innerWidth/2,my=innerHeight*.4,rx=mx,ry=my,lx=mx,ly=my,vx=0,vy=0,off=0,last=scrollY,skew=0;
+const fx=$('#fx'),x=fx.getContext('2d'),P=[];
+function size(){const d=Math.min(devicePixelRatio,2);fx.width=innerWidth*d;fx.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
+function spark(a,b,n,f){for(let i=0;i<n&&P.length<260&&!calm;i++){const g=Math.random()*6.28,v=Math.random()*f;P.push({x:a,y:b,vx:Math.cos(g)*v,vy:Math.sin(g)*v,t:1,s:1+Math.random()*3})}}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;spark(mx,my,2,1.2)});
+addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;spark(mx,my,40,6)});
+const ring=$('#ring');
+$$('a,button,.card,[data-cur]').forEach(e=>{e.addEventListener('pointerenter',()=>{ring.classList.add('big');if(e.dataset.cur){ring.classList.add('lab');ring.textContent=e.dataset.cur}});e.addEventListener('pointerleave',()=>{ring.classList.remove('big','lab');ring.textContent=''})});
+$$('.btn,header button').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`};b.onpointerleave=()=>b.style.transform=''});
+$$('.card').forEach(c=>{const a=c.querySelector('.art'),b=a.querySelector('b');a.onpointermove=e=>{const r=a.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*60}px,${((e.clientY-r.top)/r.height-.5)*60}px) scale(1.1)`};a.onpointerleave=()=>b.style.transform=''});
+function tick(t){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;$('#dot').style.transform=`translate(${mx}px,${my}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;
+// video follows the mouse in 3D
+const tx=calm?0:mx/innerWidth-.5,ty=calm?0:my/innerHeight-.5;vx+=(tx-vx)*.06;vy+=(ty-vy)*.06;
+if(scrollY<$('#top').offsetHeight){$('#stage').style.transform=`scale(1.12) translate(${-vx*45}px,${-vy*30}px) rotateY(${vx*7}deg) rotateX(${-vy*5}deg)`;frame.style.setProperty('--sx',rx/innerWidth*100+'%');frame.style.setProperty('--sy',ry/innerHeight*100+'%')}
+// marquee speeds up and skews with scrolling
+const d=scrollY-last;last=scrollY;skew+=(Math.max(-14,Math.min(14,d*.4))-skew)*.1;const q=$('#mq');if(!calm){off=(off+1+Math.abs(d)*.6)%(q.offsetWidth/2||1);q.style.transform=`translateX(${-off}px) skewX(${-skew}deg)`}
+x.clearRect(0,0,innerWidth,innerHeight);x.fillStyle='#c6ff3d';for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy-=.02;p.t-=.02;if(p.t<=0){P.splice(i,1);continue}x.globalAlpha=p.t;const z=Math.ceil(p.s*p.t)*2;x.fillRect(Math.round(p.x/6)*6,Math.round(p.y/6)*6,z,z)}x.globalAlpha=1;
+draw(t);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+</script>
+</body>
+</html>
