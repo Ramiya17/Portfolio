@@ -46,7 +46,7 @@ header nav{display:flex;gap:24px}
 <div id="load"><span>Loading</span><b id="num">0</b><i id="lbar"></i></div>
 <div id="bar"></div><div id="dot"></div><div id="ring"></div>
 <header><a href="#top" class="d">RAMIRU SILVA</a><nav><button id="theme">Light</button><button id="open" aria-controls="menu">Menu +</button></nav></header>
-<aside id="menu"><button id="close">Close ×</button><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></aside>
+<aside id="menu"><button id="close">Close ×</button><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://www.instagram.com/_.ram1ya.s__/" target="_blank" rel="noopener">Instagram</a></aside>
 
 <style>
 #top{height:260svh;padding:0}
@@ -108,14 +108,15 @@ body.go h1 .l{transform:none}h1 .w+.w{color:#c6ff3d}
 #contact{text-align:center;min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:40px}
 #contact h2{font-size:clamp(46px,11vw,170px);text-transform:uppercase}
 .btn{display:inline-block;border:1px solid var(--fg);border-radius:99px;padding:22px 44px;transition:background .3s,color .3s,transform .2s}.btn:hover{background:var(--ac);color:var(--bg);border-color:var(--ac)}
-footer{display:flex;justify-content:space-between;padding:30px 6vw;border-top:1px solid var(--line);color:var(--mut)}
+.links{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:100%}.links .btn{overflow-wrap:anywhere;max-width:100%}
+footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:30px 6vw;border-top:1px solid var(--line);color:var(--mut)}
 </style>
 <section id="contact">
 <h2 class="rv">Let's build<br>something</h2>
-<button class="btn" id="mail" data-hover>hello@example.com · copy</button>
-<p class="lbl">Placeholder email, replace with yours</p>
+<div class="links"><button class="btn" id="mail" data-hover>ramirusilva4@gmail.com · copy</button><a class="btn" href="https://www.instagram.com/_.ram1ya.s__/" target="_blank" rel="noopener">Instagram ↗</a></div>
+<p class="lbl"><a href="mailto:ramirusilva4@gmail.com">Send me an email</a></p>
 </section>
-<footer><span>© 2026 Ramiru Silva</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>© 2026 Ramiru Silva</span><a href="https://www.instagram.com/_.ram1ya.s__/" target="_blank" rel="noopener">Instagram</a><a href="mailto:ramirusilva4@gmail.com">Email</a><a href="#top">Back to top ↑</a></footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -131,7 +132,7 @@ $('#words').innerHTML=$('#words').textContent.split(' ').map(w=>`<span>${w}</spa
 const menu=$('#menu');$('#open').onclick=()=>menu.classList.add('open');$('#close').onclick=()=>menu.classList.remove('open');
 $$('#menu a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));addEventListener('keydown',e=>e.key==='Escape'&&menu.classList.remove('open'));
 $('#theme').onclick=e=>{e.target.textContent=document.documentElement.classList.toggle('light')?'Dark':'Light'};
-$('#mail').onclick=e=>{const b=e.currentTarget;navigator.clipboard?.writeText('hello@example.com').then(()=>b.textContent='Copied ✓').catch(()=>b.textContent='hello@example.com')};
+$('#mail').onclick=e=>{const b=e.currentTarget;navigator.clipboard?.writeText('ramirusilva4@gmail.com').then(()=>b.textContent='Copied ✓').catch(()=>b.textContent='ramirusilva4@gmail.com')};
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2});$$('.rv').forEach(e=>io.observe(e));
 // video
